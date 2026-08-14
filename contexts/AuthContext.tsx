@@ -93,7 +93,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const markSetupComplete = async () => {
     if (user) {
-      await authService.markSetupComplete(user.uid);
+      await authService.markUserSetupComplete(user.uid);
       setIsSetupComplete(true);
     }
   };
