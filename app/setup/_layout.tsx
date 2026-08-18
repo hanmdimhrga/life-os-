@@ -10,6 +10,7 @@ export default function SetupLayout() {
         contentStyle: { backgroundColor: colors.background },
       }}
     >
+      <Stack.Screen name="index" />
       <Stack.Screen name="goal" />
       <Stack.Screen name="areas" />
       <Stack.Screen name="habits-build" />

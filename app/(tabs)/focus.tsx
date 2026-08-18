@@ -11,7 +11,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { dateUtils } from '@/utils/dateUtils';
 import { colors, radius, spacing, typography, shadows } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { reviewStorage } from '@/services/storage/asyncStorage';
+import { storageHelper } from '@/services/storage/asyncStorage';
 
 const PRESETS = [
   { label: 'Pomodoro', mins: 25, desc: 'Ideal for rapid execution blocks.' },
@@ -45,8 +45,8 @@ export default function FocusScreen() {
     if (user) {
       // 1. Log focus minutes in AsyncStorage daily logs
       const key = `lifeos_focus_minutes_${user.uid}_${todayStr}`;
-      const existing = await reviewStorage.getItem<number>(key) || 0;
-      await reviewStorage.setItem(key, existing + minutes);
+      const existing = await storageHelper.getItem<number>(key) || 0;
+      await storageHelper.setItem(key, existing + minutes);
 
       // 2. Mark task completed if one was selected
       if (selectedTaskId) {

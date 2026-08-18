@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -25,9 +26,9 @@ const SETUP_STEPS = [
 const PROGRESS = 0.1;
 
 export default function SetupScreen() {
+  const router = useRouter();
   const progress = useSharedValue(0);
   const pulse = useSharedValue(1);
-  const stepIndex = useSharedValue(0);
 
   useEffect(() => {
     progress.value = withDelay(
@@ -43,7 +44,13 @@ export default function SetupScreen() {
       -1,
       false
     );
-  }, [progress, pulse]);
+
+    const timer = setTimeout(() => {
+      router.replace('/setup/goal');
+    }, 2500);
+
+    return () => clearTimeout(timer);
+  }, [progress, pulse, router]);
 
   const progressStyle = useAnimatedStyle(() => ({
     width: `${progress.value * 100}%`,

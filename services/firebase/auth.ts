@@ -59,19 +59,21 @@ if (isFirebaseConfigured && auth) {
   });
 } else {
   // Local simulated listener initialization
-  AsyncStorage.getItem(SIM_CURRENT_USER_KEY).then((userJson) => {
-    if (userJson) {
-      const u = JSON.parse(userJson) as SimUser;
-      notifyListeners({
-        uid: u.uid,
-        email: u.email,
-        emailVerified: u.emailVerified,
-        displayName: u.fullName,
-      });
-    } else {
-      notifyListeners(null);
-    }
-  });
+  if (typeof window !== 'undefined') {
+    AsyncStorage.getItem(SIM_CURRENT_USER_KEY).then((userJson) => {
+      if (userJson) {
+        const u = JSON.parse(userJson) as SimUser;
+        notifyListeners({
+          uid: u.uid,
+          email: u.email,
+          emailVerified: u.emailVerified,
+          displayName: u.fullName,
+        });
+      } else {
+        notifyListeners(null);
+      }
+    });
+  }
 }
 
 export const authService = {
